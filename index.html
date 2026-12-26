@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SlopShooter3000</title>
+    <script type="module" crossorigin src="./assets/index-GnQDrMl4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzIFpdjz.css">
+  </head>
+  <body class="in-main-menu">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Basic center crosshair -->
+    <div id="crosshair1" aria-hidden="true">
+      <span class="ch-line ch-h"></span>
+      <span class="ch-line ch-v"></span>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" aria-live="polite">
+      <div id="kill-counter" title="Killed enemies">0</div>
+    </div>
+
+    <!-- Main menu -->
+    <div id="main_menu" role="dialog" aria-modal="true" aria-label="SlopShooter3000 main menu">
+      <div class="main-menu-content">
+        <div class="logo-burst" aria-hidden="true"></div>
+        <h1 class="main-logo" aria-label="SlopShooter3000">
+          <span class="logo-slop">Slop</span><span class="logo-shooter">Shooter</span><span class="logo-3000">3000</span>
+        </h1>
+
+        <div class="overlay-card main-menu-card">
+          <h2 class="main-menu-cta">Click to Play</h2>
+          <ul class="controls-vertical">
+            <li><span class="key-badge">WASD</span><span class="key-label">Move</span></li>
+            <li><span class="key-badge">Mouse</span><span class="key-label">Look</span></li>
+            <li><span class="key-badge">Space</span><span class="key-label">Jump</span></li>
+            <li><span class="key-badge">LMB</span><span class="key-label">Shoot</span></li>
+            <li><span class="key-badge">RMB</span><span class="key-label">2x Zoom</span></li>
+            <li><span class="key-badge">Esc</span><span class="key-label">Pause</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle click-to-play overlay for pointer lock (pause menu) -->
+    <div id="overlay" class="hidden">
+      <div class="pause-content">
+        <div class="logo-burst" aria-hidden="true"></div>
+        <div class="main-logo" aria-label="SlopShooter3000">
+          <span class="logo-slop">Slop</span><span class="logo-shooter">Shooter</span><span class="logo-3000">3000</span>
+        </div>
+
+        <div class="overlay-card">
+          <h1>Click to Play</h1>
+          <p class="controls">
+            <span>WASD</span> Move &nbsp;·&nbsp;
+            <span>Mouse</span> Look &nbsp;·&nbsp;
+            <span>Space</span> Jump &nbsp;·&nbsp;
+            <span>LMB</span> Shoot &nbsp;·&nbsp;
+            <span>RMB</span> 2x Zoom &nbsp;·&nbsp;
+            <span>Esc</span> Pause
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over dialog -->
+    <div id="game-over-dialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+      <div class="game-over-content">
+        <div class="logo-burst" aria-hidden="true"></div>
+        <div class="main-logo" aria-label="SlopShooter3000">
+          <span class="logo-slop">Slop</span><span class="logo-shooter">Shooter</span><span class="logo-3000">3000</span>
+        </div>
+
+        <div class="overlay-card game-over-card">
+          <h1 id="game-over-title">Game Over</h1>
+          <div class="game-over-scores">
+            <div class="score-row">
+              <span class="score-label">Current Score</span>
+              <span id="current-score" class="score-value">0</span>
+            </div>
+            <div class="score-row">
+              <span class="score-label">Best Score</span>
+              <span id="best-score" class="score-value">0</span>
+            </div>
+          </div>
+          <button id="restart_button" type="button">Restart</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
