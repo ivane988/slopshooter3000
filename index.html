@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>SlopShooter3000</title>
-    <script type="module" crossorigin src="./assets/index-GnQDrMl4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DzIFpdjz.css">
+    <script type="module" crossorigin src="./assets/index-CSe6fJrX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-RqlRjdS0.css">
   </head>
   <body class="in-main-menu">
     <canvas id="game-canvas"></canvas>
@@ -21,6 +21,26 @@
       <div id="kill-counter" title="Killed enemies">0</div>
     </div>
 
+    <!-- Mobile on-screen virtual joysticks -->
+    <div id="touch-controls" class="hidden" aria-hidden="true">
+      <div id="joystick-move" class="virtual-joystick joystick-left">
+        <div class="joystick-ring"></div>
+        <span class="joystick-arrow arrow-up"></span>
+        <span class="joystick-arrow arrow-down"></span>
+        <span class="joystick-arrow arrow-left"></span>
+        <span class="joystick-arrow arrow-right"></span>
+        <div id="joystick-move-knob" class="joystick-knob"></div>
+        <span class="joystick-label">MOVE</span>
+      </div>
+
+      <div id="joystick-look" class="virtual-joystick joystick-right">
+        <div class="joystick-ring"></div>
+        <span class="joystick-reticle"></span>
+        <div id="joystick-look-knob" class="joystick-knob"></div>
+        <span class="joystick-label">AIM · FIRE</span>
+      </div>
+    </div>
+
     <!-- Main menu -->
     <div id="main_menu" role="dialog" aria-modal="true" aria-label="SlopShooter3000 main menu">
       <div class="main-menu-content">
@@ -30,14 +50,19 @@
         </h1>
 
         <div class="overlay-card main-menu-card">
-          <h2 class="main-menu-cta">Click to Play</h2>
-          <ul class="controls-vertical">
+          <h2 class="main-menu-cta desktop-only">Click to Play</h2>
+          <h2 class="main-menu-cta touch-only">Tap to Play</h2>
+          <ul class="controls-vertical desktop-only">
             <li><span class="key-badge">WASD</span><span class="key-label">Move</span></li>
             <li><span class="key-badge">Mouse</span><span class="key-label">Look</span></li>
             <li><span class="key-badge">Space</span><span class="key-label">Jump</span></li>
             <li><span class="key-badge">LMB</span><span class="key-label">Shoot</span></li>
             <li><span class="key-badge">RMB</span><span class="key-label">2x Zoom</span></li>
             <li><span class="key-badge">Esc</span><span class="key-label">Pause</span></li>
+          </ul>
+          <ul class="controls-vertical touch-only">
+            <li><span class="key-badge">Left Stick</span><span class="key-label">Move</span></li>
+            <li><span class="key-badge">Right Stick</span><span class="key-label">Look &amp; Shoot</span></li>
           </ul>
         </div>
       </div>
