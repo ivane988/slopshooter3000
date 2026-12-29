@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>SlopShooter3000</title>
-    <script type="module" crossorigin src="./assets/index-CSe6fJrX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-RqlRjdS0.css">
+    <script type="module" crossorigin src="./assets/index-vh3KxjRa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_7wqJJ_.css">
   </head>
   <body class="in-main-menu">
     <canvas id="game-canvas"></canvas>
@@ -20,6 +20,14 @@
     <div id="hud" aria-live="polite">
       <div id="kill-counter" title="Killed enemies">0</div>
     </div>
+
+    <!-- Mobile landscape fullscreen button (shown when browser requires a user tap) -->
+    <button id="fullscreen-btn" class="hidden" type="button" aria-label="Enter fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Fullscreen</span>
+    </button>
 
     <!-- Mobile on-screen virtual joysticks -->
     <div id="touch-controls" class="hidden" aria-hidden="true">
